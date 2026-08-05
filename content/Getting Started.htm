@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+  <head>
+    <title>
+    </title>
+    <link href="Resources/Stylesheets/README.css" rel="stylesheet" />
+  </head>
+  <body>
+    <h1 id="getting-started">Getting Started</h1>
+    <p>This guide walks you through making your first request to the Gundam Card Game TCG API.</p>
+    <h2 id="base-url">Base URL</h2>
+    <p>All API requests are made to: <a href="https://gundam-tcg-api.onrender.com">https://gundam-tcg-api.onrender.com</a></p>
+    <h2 id="authentication">Authentication</h2>
+    <p>No authentication is required. All endpoints are publicly accessible.</p>
+    <h2 id="prerequisites">Prerequisites</h2>
+    <p>You need one of the following to make API requests:</p>
+    <ul>
+      <li>
+        <strong>curl</strong> — available in any terminal or command prompt</li>
+      <li>
+        <strong>Postman</strong> — recommended for exploring the API interactively</li>
+      <li>Any HTTP client or programming language with HTTP support, including your web browser</li>
+    </ul>
+    <h2 id="your-first-request">Your First Request</h2>
+    <p>Retrieve all red cards in the database:</p>
+    <p>
+      <strong>curl</strong>
+    </p>
+    <MadCap:codeSnippet>
+      <codeSnippetCopyButton />
+      <codeSnippetBody style="mc-code-lang:Bash;">curl "https://gundam-tcg-api.onrender.com/cards?color=red"
+</codeSnippetBody>
+    </MadCap:codeSnippet>
+    <p>
+      <strong>Postman</strong>
+    </p>
+    <ol>
+      <li>Open Postman and create a new HTTP request</li>
+      <li>Set the method to <strong>GET</strong></li>
+      <li>Enter the URL: <code>https://gundam-tcg-api.onrender.com/cards?color=red</code></li>
+      <li>Click <strong>Send</strong></li>
+    </ol>
+    <p>
+      <strong>Response</strong>
+    </p>
+    <MadCap:codeSnippet>
+      <codeSnippetCopyButton />
+      <codeSnippetBody>[
+  {
+        "name": "LaGOWE",
+        "color": "Red",
+        "level": "3",
+        "cost": "2",
+        "ap": "2",
+        "hp": "3",
+        "id": 256,
+        "type": "UNIT",
+        "rarity": "R",
+        "trait": "(ZAFT)",
+        "link": "(ZAFT) Trait",
+        "skill": "【Attack】If this Unit has 5 or more AP and it is attacking an enemy Unit, choose 1 enemy Unit. Deal 2 damage to it.",
+        "set": "GD01",
+        "number": "050",
+        "printing": "1"
+    },
+]
+</codeSnippetBody>
+    </MadCap:codeSnippet>
+    <h2 id="combining-filters">Combining Filters</h2>
+    <p>You can combine multiple query parameters to narrow results:</p>
+    <MadCap:codeSnippet>
+      <codeSnippetCopyButton />
+      <codeSnippetBody style="mc-code-lang:Bash;">curl "https://gundam-tcg-api.onrender.com/cards?color=red&amp;type=unit"
+</codeSnippetBody>
+    </MadCap:codeSnippet>
+    <p>This returns all red unit cards.</p>
+    <p>
+      <strong>Response</strong>
+    </p>
+    <MadCap:codeSnippet>
+      <codeSnippetCopyButton />
+      <codeSnippetBody>[
+    {
+        "name": "Kshatriya",
+        "color": "Red",
+        "level": "5",
+        "cost": "4",
+        "ap": "5",
+        "hp": "4",
+        "id": 246,
+        "type": "UNIT",
+        "rarity": "LR",
+        "trait": "(Neo Zeon)",
+        "link": "[Marida Cruz]",
+        "skill": "【When Paired･(Cyber-Newtype)/(Newtype) Pilot】Choose 1 to 2 enemy Units. Deal 1 damage to them.",
+        "set": "GD01",
+        "number": "044",
+        "printing": "1"
+    }
+]
+</codeSnippetBody>
+    </MadCap:codeSnippet>
+    <h2 id="response-format">Response Format</h2>
+    <p>All responses are returned as JSON. Successful requests return either:</p>
+    <ul>
+      <li>An <strong>array</strong> of card objects (for list endpoints)</li>
+      <li>A <strong>single card object</strong> (for exact name lookups)</li>
+      <li>An <strong>error object</strong> if the requested resource is not found:</li>
+    </ul>
+    <MadCap:codeSnippet>
+      <codeSnippetCopyButton />
+      <codeSnippetBody>{
+  "error": "Card not found"
+}
+</codeSnippetBody>
+    </MadCap:codeSnippet>
+    <h2 id="http-status-codes">HTTP Status Codes</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>200</td>
+          <td>Success</td>
+        </tr>
+        <tr>
+          <td>404</td>
+          <td>No cards found matching the specified filters</td>
+        </tr>
+        <tr>
+          <td>500</td>
+          <td>Server error</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="next-steps">Next Steps</h2>
+    <ul>
+      <li>See <a href="../../../endpoints1.md">Endpoints</a> for the full API reference</li>
+      <li>See <a href="Data Model.htm">Data Model</a> for a description of every card field</li>
+    </ul>
+  </body>
+</html>

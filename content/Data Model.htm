@@ -1,0 +1,387 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+  <head>
+    <title>
+    </title>
+    <link href="Resources/Stylesheets/README.css" rel="stylesheet" />
+  </head>
+  <body>
+    <h1 id="data-model">Data Model</h1>
+    <p>Every card object returned by the API contains the following fields.</p>
+    <h2 id="card-object">Card Object</h2>
+    <MadCap:codeSnippet>
+      <codeSnippetCopyButton />
+      <codeSnippetBody>{
+  "Name": "White Base",
+  "Color": "Blue",
+  "Rarity": "C",
+  "Level": "3",
+  "Cost": "2",
+  "Type": "BASE",
+  "AP": "-",
+  "HP": "5",
+  "Trait": "(Earth Federation) (White Base Team) (Warship)",
+  "Link": "-",
+  "Skill": "【Burst】Deploy this card...",
+  "Set": "ST01",
+  "Number": "015",
+  "Printing": "1"
+}
+</codeSnippetBody>
+    </MadCap:codeSnippet>
+    <h2 id="field-descriptions">Field Descriptions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>name</code>
+          </td>
+          <td>string</td>
+          <td>The card's full name as printed</td>
+        </tr>
+        <tr>
+          <td>
+            <code>id</code>
+          </td>
+          <td>integer</td>
+          <td>Unique database identifier assigned automatically on creation</td>
+        </tr>
+        <tr>
+          <td>
+            <code>color</code>
+          </td>
+          <td>string</td>
+          <td>The card's color identity. See <a href="#colors">Colors</a>.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>rarity</code>
+          </td>
+          <td>string</td>
+          <td>The card's rarity. See <a href="#rarities">Rarities</a>.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>level</code>
+          </td>
+          <td>string</td>
+          <td>The card's level, used for deployment requirements</td>
+        </tr>
+        <tr>
+          <td>
+            <code>cost</code>
+          </td>
+          <td>string</td>
+          <td>The resource cost to play the card</td>
+        </tr>
+        <tr>
+          <td>
+            <code>type</code>
+          </td>
+          <td>string</td>
+          <td>The card type. See <a href="#card-types">Card Types</a>.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>ap</code>
+          </td>
+          <td>string</td>
+          <td>Attack Points. Applies to Unit and Pilot cards. <code>-</code> for cards with no AP value.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>hp</code>
+          </td>
+          <td>string</td>
+          <td>Hit Points. Applies to Unit and Base cards. <code>-</code> for cards with no HP value.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>zone</code>
+          </td>
+          <td>string</td>
+          <td>The zones where this card can be deployed: <code>Space</code>, <code>Earth</code>, or <code>Space Earth</code>. <code>-</code> for cards with no zone restriction.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>trait</code>
+          </td>
+          <td>string</td>
+          <td>Faction and keyword traits in parentheses, e.g. <code>(Zeon) (Newtype)</code>. <code>-</code> if none.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>link</code>
+          </td>
+          <td>string</td>
+          <td>The Pilot name required to Link with this card. <code>-</code> if not applicable.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>skill</code>
+          </td>
+          <td>string</td>
+          <td>The card's full effect text as printed, including timing keywords in 【】brackets.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>set</code>
+          </td>
+          <td>string</td>
+          <td>The set code this card was printed in. See <a href="#sets">Sets</a>.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>number</code>
+          </td>
+          <td>string</td>
+          <td>The card's number within its set, zero-padded to three digits, e.g. <code>026</code></td>
+        </tr>
+        <tr>
+          <td>
+            <code>printing</code>
+          </td>
+          <td>string</td>
+          <td>The print edition. <code>1</code> for first edition, <code>β</code> for beta edition, <code>P</code> for promotional.</td>
+        </tr>
+      </tbody>
+    </table>
+    <hr />
+    <hr />
+    <h2 id="colors">Colors</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Value</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>Red</code>
+          </td>
+          <td>Aggressive color focused on dealing damage</td>
+        </tr>
+        <tr>
+          <td>
+            <code>Blue</code>
+          </td>
+          <td>Control color focused on resting and disrupting enemy units</td>
+        </tr>
+        <tr>
+          <td>
+            <code>Green</code>
+          </td>
+          <td>Resource and ramp color focused on deployment advantage</td>
+        </tr>
+        <tr>
+          <td>
+            <code>White</code>
+          </td>
+          <td>Defensive color focused on Blocker units and returning cards</td>
+        </tr>
+      </tbody>
+    </table>
+    <hr />
+    <h2 id="card-types">Card Types</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Value</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>UNIT</code>
+          </td>
+          <td>Mobile suit cards that battle in the unit zone. Have AP and HP values.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>PILOT</code>
+          </td>
+          <td>Pilot cards that Link with Units to enhance them. Have AP and HP values that add to the linked Unit.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>COMMAND</code>
+          </td>
+          <td>Spell-like cards played for immediate effects. No AP or HP.</td>
+        </tr>
+        <tr>
+          <td>
+            <code>BASE</code>
+          </td>
+          <td>Warship and stronghold cards that provide ongoing effects. Have HP but no AP.</td>
+        </tr>
+      </tbody>
+    </table>
+    <hr />
+    <h2 id="rarities">Rarities</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Value</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>C</code>
+          </td>
+          <td>Common</td>
+        </tr>
+        <tr>
+          <td>
+            <code>C+</code>
+          </td>
+          <td>Common foil</td>
+        </tr>
+        <tr>
+          <td>
+            <code>U</code>
+          </td>
+          <td>Uncommon</td>
+        </tr>
+        <tr>
+          <td>
+            <code>U+</code>
+          </td>
+          <td>Uncommon foil</td>
+        </tr>
+        <tr>
+          <td>
+            <code>R</code>
+          </td>
+          <td>Rare</td>
+        </tr>
+        <tr>
+          <td>
+            <code>R+</code>
+          </td>
+          <td>Rare foil</td>
+        </tr>
+        <tr>
+          <td>
+            <code>RR</code>
+          </td>
+          <td>Double Rare</td>
+        </tr>
+        <tr>
+          <td>
+            <code>RR+</code>
+          </td>
+          <td>Double Rare foil</td>
+        </tr>
+      </tbody>
+    </table>
+    <hr />
+    <h2 id="sets">Sets</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>ST01</code>
+          </td>
+          <td>Starter Deck 01 — Heroic Beginnings: Gundam</td>
+        </tr>
+        <tr>
+          <td>
+            <code>ST02</code>
+          </td>
+          <td>Starter Deck 02 — Operation Meteor: Wing Gundam</td>
+        </tr>
+        <tr>
+          <td>
+            <code>ST03</code>
+          </td>
+          <td>Starter Deck 03 — Char's Ambition: Sazabi</td>
+        </tr>
+        <tr>
+          <td>
+            <code>ST04</code>
+          </td>
+          <td>Starter Deck 04 — Destiny's Call: Strike Freedom</td>
+        </tr>
+        <tr>
+          <td>
+            <code>GD01</code>
+          </td>
+          <td>Booster Set 01 — Mobile Suit Gundam</td>
+        </tr>
+      </tbody>
+    </table>
+    <hr />
+    <h2 id="skill-text-conventions">Skill Text Conventions</h2>
+    <p>Skill text uses the following timing keywords enclosed in 【】brackets:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Keyword</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>【Burst】</code>
+          </td>
+          <td>Triggers when this card is revealed from the shield area</td>
+        </tr>
+        <tr>
+          <td>
+            <code>【Deploy】</code>
+          </td>
+          <td>Triggers when this card enters play</td>
+        </tr>
+        <tr>
+          <td>
+            <code>【Main】</code>
+          </td>
+          <td>Can be activated during your main phase</td>
+        </tr>
+        <tr>
+          <td>
+            <code>【Action】</code>
+          </td>
+          <td>Can be activated during either player's turn</td>
+        </tr>
+        <tr>
+          <td>
+            <code>【Activate･Main】</code>
+          </td>
+          <td>Rest this card to activate during main phase</td>
+        </tr>
+        <tr>
+          <td>
+            <code>【Once per Turn】</code>
+          </td>
+          <td>This effect can only be used once per turn</td>
+        </tr>
+        <tr>
+          <td>
+            <code>【Pilot】</code>
+          </td>
+          <td>Indicates the Pilot card that can Link with this Unit</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

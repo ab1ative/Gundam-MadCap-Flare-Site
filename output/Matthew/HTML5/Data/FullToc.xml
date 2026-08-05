@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CatapultToc Version="1" DescendantCount="4">
+    <TocEntry Title="Gundam Card Game TCG API" Link="/Content/Gundam Card Game TCG API.htm" ComputedResetPageLayout="true" ComputedFirstTopic="true" DescendantCount="0" />
+    <TocEntry Title="Getting Started" Link="/Content/Getting Started.htm" ComputedFirstTopic="false" DescendantCount="0" />
+    <TocEntry Title="Data Model" Link="/Content/Data Model.htm" ComputedFirstTopic="false" DescendantCount="0" />
+    <TocEntry Title="Endpoints" Link="/Content/endpoints1.htm" xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" ComputedFirstTopic="false" DescendantCount="0" />
+</CatapultToc>

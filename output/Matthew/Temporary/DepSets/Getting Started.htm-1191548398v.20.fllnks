@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CatapultFileLinkSet
+  FileTitle=""
+  FileSearchable="true"
+  OnlyLocalStylesheets="false"
+  FileTimeEstimate="0"
+  FilePriority="0">
+  <Links>
+    <Link
+      Url="Content/Resources/Stylesheets/README.css" />
+    <Link
+      Url="https://gundam-tcg-api.onrender.com/" />
+    <Link
+      Url="../../endpoints1.md" />
+    <Link
+      Url="Content/Data Model.htm" />
+  </Links>
+  <LongLinks>
+    <Link
+      Url="Content/Resources/Stylesheets/README.css" />
+    <Link
+      Url="https://gundam-tcg-api.onrender.com/" />
+    <Link
+      Url="../../endpoints1.md" />
+    <Link
+      Url="Content/Data Model.htm" />
+  </LongLinks>
+  <Anchors />
+  <Keywords />
+  <Concepts />
+  <ConceptControlNames />
+  <IndexControlNames />
+  <Variables />
+  <FileConditions />
+  <FileTags />
+  <AllConditions />
+  <Stylesheets>
+    <Url
+      Source="Content/Resources/Stylesheets/README.css" />
+  </Stylesheets>
+</CatapultFileLinkSet>

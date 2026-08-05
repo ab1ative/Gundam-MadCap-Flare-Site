@@ -1,0 +1,1 @@
+define({"../Content/Data Model.htm":2,"../Content/Getting Started.htm":1,"../Content/Gundam Card Game TCG API.htm":0,"../Content/endpoints1.htm":3,});

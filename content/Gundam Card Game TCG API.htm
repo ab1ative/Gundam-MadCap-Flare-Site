@@ -1,0 +1,164 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd">
+  <head>
+    <title>
+    </title>
+    <link href="Resources/Stylesheets/README.css" rel="stylesheet" />
+  </head>
+  <body>
+    <h1 id="gundam-card-game-tcg-api">Gundam Card Game TCG API</h1>
+    <p>A REST API for accessing Gundam Card Game TCG card data. Returns card details, and supports filtering by color, type, name, AP, HP, and rarity. Currently the API only supports GD01, Beta, and ST01-04; you can help expand the API using POST commands to incorporate new cards into the database.</p>
+    <p>This is a personal project not intended for commercial application.</p>
+    <p>
+      <strong>Base URL:</strong>
+      <code>https://gundam-tcg-api.onrender.com</code>
+    </p>
+    <blockquote>
+      <p>
+        <strong>Note:</strong> This API is hosted on Render's free tier. If the service has been
+inactive, the first request may take up to 50 seconds.</p>
+    </blockquote>
+    <h2 id="quick-start">Quick Start</h2>
+    <p>The following, input into command prompt, will return a list of all red cards in the database:</p>
+    <MadCap:codeSnippet>
+      <codeSnippetCopyButton />
+      <codeSnippetBody style="mc-code-lang:Bash;">curl "https://gundam-tcg-api.onrender.com/cards?color=red"
+</codeSnippetBody>
+    </MadCap:codeSnippet>
+    <h2 id="endpoints">Endpoints</h2>
+    <p>Gundam TCG API supports GET, POST, PUT, and DELETE endpoints.</p>
+    <p>GET returns an array of cards in the database matching user-chosen parameters.
+POST creates a new card with a unique id at the end of the database based on JSON code.
+PUT revises a card</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Endpoint</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>GET</td>
+          <td>
+            <code>/cards</code>
+          </td>
+          <td>Returns all cards, with optional filters</td>
+        </tr>
+        <tr>
+          <td>GET</td>
+          <td>
+            <code>/cards/{id}</code>
+          </td>
+          <td>Returns a specific card by database ID</td>
+        </tr>
+        <tr>
+          <td>POST</td>
+          <td>
+            <code>/cards</code>
+          </td>
+          <td>Creates a new card</td>
+        </tr>
+        <tr>
+          <td>PUT</td>
+          <td>
+            <code>/cards/{id}</code>
+          </td>
+          <td>Updates an existing card</td>
+        </tr>
+        <tr>
+          <td>DELETE</td>
+          <td>
+            <code>/cards/{id}</code>
+          </td>
+          <td>Deletes a card</td>
+        </tr>
+        <tr>
+          <td>GET</td>
+          <td>
+            <code>/sets</code>
+          </td>
+          <td>Returns all available set codes</td>
+        </tr>
+        <tr>
+          <td>GET</td>
+          <td>
+            <code>/sets/{set_code}/cards</code>
+          </td>
+          <td>Returns all cards in a set</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="filtering">Filtering</h2>
+    <p>The <code>/cards</code> endpoint supports the following query parameters:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Description</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>color</code>
+          </td>
+          <td>Filter by card color</td>
+          <td>
+            <code>?color=red</code>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>type</code>
+          </td>
+          <td>Filter by card type</td>
+          <td>
+            <code>?type=unit</code>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>name</code>
+          </td>
+          <td>Search by partial name</td>
+          <td>
+            <code>?name=gundam</code>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <code>level</code>
+          </td>
+          <td>Filter by level</td>
+          <td>
+            <code>?level=3</code>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h2 id="running-locally">Running Locally</h2>
+    <p>
+      <strong>Requirements:</strong> Python 3.8+</p>
+    <MadCap:codeSnippet>
+      <codeSnippetCopyButton />
+      <codeSnippetBody style="mc-code-lang:Bash;">git clone https://github.com/ab1ative/gundam-card-api.git
+cd gundam-card-api
+pip install -r requirements.txt
+python app.py
+</codeSnippetBody>
+    </MadCap:codeSnippet>
+    <p>The API will run at <code>http://127.0.0.1:5000</code>.</p>
+    <h2 id="data">Data</h2>
+    <p>Thank you to the [deleted] Redditor who put this spreadsheet together, which I exported as a .csv and made into gundam.db: <a href="https://docs.google.com/spreadsheets/d/1bN1HV-gAkbjbuHfZTTQPNlRjwohG2zcEloiw1lOn-x0/edit?gid=913580340#gid=913580340">https://docs.google.com/spreadsheets/d/1bN1HV-gAkbjbuHfZTTQPNlRjwohG2zcEloiw1lOn-x0/edit?gid=913580340#gid=913580340</a>.</p>
+    <h2 id="built-with">Built With</h2>
+    <ul>
+      <li>Python</li>
+      <li>Flask</li>
+      <li>SQLite</li>
+      <li>Deployed on Render</li>
+    </ul>
+  </body>
+</html>

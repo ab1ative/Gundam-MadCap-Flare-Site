@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CatapultToc
+  Version="1">
+  <TocEntry
+    Title="Gundam Card Game TCG API"
+    Link="/Content/Gundam Card Game TCG API.htm"></TocEntry>
+  <TocEntry
+    Title="Getting Started"
+    Link="/Content/Getting Started.htm" />
+  <TocEntry
+    Title="Data Model"
+    Link="/Content/Data Model.htm" />
+  <TocEntry
+    Title="[%=System.LinkedTitle%]"
+    Link="/Content/endpoints1.htm" xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" />
+</CatapultToc>

@@ -1,0 +1,382 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<html>
+    <body>
+        <h1 id="api-reference">Endpoints</h1>
+        <p>Complete reference for all Gundam Card Game TCG API endpoints.</p>
+        <p><strong>Base URL:</strong> <code>https://gundam-tcg-api.onrender.com</code></p>
+        <hr />
+        <h2 id="get-cards">GET /cards</h2>
+        <p>Returns all cards in the database. Supports optional filtering by color, type,
+and name.</p>
+        <h3 id="query-parameters">Query Parameters</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>color</code>
+                    </td>
+                    <td>string</td>
+                    <td>No</td>
+                    <td>Filter by card color. Case-insensitive.</td>
+                </tr>
+                <tr>
+                    <td><code>type</code>
+                    </td>
+                    <td>string</td>
+                    <td>No</td>
+                    <td>Filter by card type. Case-insensitive.</td>
+                </tr>
+                <tr>
+                    <td><code>name</code>
+                    </td>
+                    <td>string</td>
+                    <td>No</td>
+                    <td>Search by partial card name. Case-insensitive.</td>
+                </tr>
+                <tr>
+                    <td><code>level</code>
+                    </td>
+                    <td>string</td>
+                    <td>No</td>
+                    <td>Filter by card level. Exact match.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3 id="example-requests">Example Requests</h3>
+        <p><strong>All cards</strong>
+        </p><pre><code class="language-bash">curl "https://gundam-tcg-api.onrender.com/cards"
+</code></pre>
+        <p><strong>Filter by color</strong>
+        </p><pre><code class="language-bash">curl "https://gundam-tcg-api.onrender.com/cards?color=blue"
+</code></pre>
+        <p><strong>Filter by type</strong>
+        </p><pre><code class="language-bash">curl "https://gundam-tcg-api.onrender.com/cards?type=command"
+</code></pre>
+        <p><strong>Search by name</strong>
+        </p><pre><code class="language-bash">curl "https://gundam-tcg-api.onrender.com/cards?name=zaku"
+</code></pre>
+        <p><strong>Combine filters</strong>
+        </p><pre><code class="language-bash">curl "https://gundam-tcg-api.onrender.com/cards?color=green&amp;type=unit"
+</code></pre>
+        <h3 id="example-response">Example Response</h3><pre><code class="language-json">[
+  {
+    "Name": "Heavyarms",
+    "Id": 1,
+    "Color": "Green",
+    "Rarity": "R",
+    "Level": "3",
+    "Cost": "2",
+    "Type": "UNIT",
+    "AP": "3",
+    "HP": "3",
+    "Trait": "(Operation Meteor)",
+    "Link": "(Operation Meteor) Trait",
+    "Skill": "【Deploy】Choose 1 enemy Unit with 3 or less HP. Deal 2 damage to it.",
+    "Set": "GD01",
+    "Number": "001",
+    "Printing": "1"
+  }
+]
+</code></pre>
+        <h3 id="returns">Returns</h3>
+        <p>An array of card objects matching the specified filters. Returns all cards if
+no filters are provided. Returns an empty array if no cards match.</p>
+        <h3 id="error-response">Error Response</h3><pre><code class="language-json">{
+  "error": "No cards found matching the specified filters"
+}
+</code></pre>
+        <hr />
+        <h2 id="get-cards-1">GET /cards/{id}</h2>
+        <p>Returns a single card by its database ID.</p>
+        <h3 id="path-parameters">Path Parameters</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>id</code>
+                    </td>
+                    <td>integer</td>
+                    <td>Yes</td>
+                    <td>The card's database ID.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3 id="example-request">Example Request</h3><pre><code class="language-bash">curl "https://gundam-tcg-api.onrender.com/cards/15"
+</code></pre>
+        <hr />
+        <h2 id="get-sets">GET /sets</h2>
+        <p>Returns a sorted list of all available set codes.</p>
+        <h3 id="example-request-1">Example Request</h3><pre><code class="language-bash">curl "https://gundam-tcg-api.onrender.com/sets"
+</code></pre>
+        <hr />
+        <h2 id="get-sets-1" set_code="">GET /sets/</h2>
+        <p>Returns all cards belonging to a specific set.</p>
+        <h3 id="path-parameters-1">Path Parameters</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>set_code</code>
+                    </td>
+                    <td>string</td>
+                    <td>Yes</td>
+                    <td>The set code. Case-insensitive.</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3 id="example-request-2">Example Request</h3><pre><code class="language-bash">curl "https://gundam-tcg-api.onrender.com/sets/GD01/cards"
+</code></pre>
+        <hr />
+        <h2 id="post-cards">POST /cards</h2>
+        <p>Creates a new card and adds it to the database.</p>
+        <h3 id="request-body">Request Body</h3>
+        <p>Send a JSON object with the following fields. All fields are optional except <code>name</code>.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>name</code>
+                    </td>
+                    <td>string</td>
+                    <td><strong>Required.</strong> The card's name</td>
+                </tr>
+                <tr>
+                    <td><code>color</code>
+                    </td>
+                    <td>string</td>
+                    <td>The card's color: <code>Red</code>, <code>Blue</code>, <code>Green</code>, or <code>White</code></td>
+                </tr>
+                <tr>
+                    <td><code>rarity</code>
+                    </td>
+                    <td>string</td>
+                    <td>The card's rarity, e.g. <code>C</code>, <code>U</code>, <code>R</code></td>
+                </tr>
+                <tr>
+                    <td><code>level</code>
+                    </td>
+                    <td>string</td>
+                    <td>The card's level</td>
+                </tr>
+                <tr>
+                    <td><code>cost</code>
+                    </td>
+                    <td>string</td>
+                    <td>The resource cost to play the card</td>
+                </tr>
+                <tr>
+                    <td><code>type</code>
+                    </td>
+                    <td>string</td>
+                    <td>The card type: <code>UNIT</code>, <code>PILOT</code>, <code>COMMAND</code>, or <code>BASE</code></td>
+                </tr>
+                <tr>
+                    <td><code>ap</code>
+                    </td>
+                    <td>string</td>
+                    <td>Attack Points. Use <code>-</code> if not applicable.</td>
+                </tr>
+                <tr>
+                    <td><code>hp</code>
+                    </td>
+                    <td>string</td>
+                    <td>Hit Points. Use <code>-</code> if not applicable.</td>
+                </tr>
+                <tr>
+                    <td><code>zone</code>
+                    </td>
+                    <td>string</td>
+                    <td>Deployment zone: <code>Space</code>, <code>Earth</code>, or <code>Space Earth</code></td>
+                </tr>
+                <tr>
+                    <td><code>trait</code>
+                    </td>
+                    <td>string</td>
+                    <td>Faction and keyword traits in parentheses</td>
+                </tr>
+                <tr>
+                    <td><code>link</code>
+                    </td>
+                    <td>string</td>
+                    <td>Pilot name required to Link. Use <code>-</code> if not applicable.</td>
+                </tr>
+                <tr>
+                    <td><code>skill</code>
+                    </td>
+                    <td>string</td>
+                    <td>The card's full effect text</td>
+                </tr>
+                <tr>
+                    <td><code>set</code>
+                    </td>
+                    <td>string</td>
+                    <td>The set code, e.g. <code>GD01</code></td>
+                </tr>
+                <tr>
+                    <td><code>number</code>
+                    </td>
+                    <td>string</td>
+                    <td>The card's number within its set</td>
+                </tr>
+                <tr>
+                    <td><code>printing</code>
+                    </td>
+                    <td>string</td>
+                    <td>Print edition: <code>1</code>, <code>β</code>, or <code>P</code></td>
+                </tr>
+            </tbody>
+        </table>
+        <h3 id="example-request-3">Example Request</h3><pre><code class="language-bash">curl -X POST https://gundam-tcg-api.onrender.com/cards \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "RX-78-2 Gundam",
+    "color": "Blue",
+    "type": "UNIT",
+    "level": "3",
+    "cost": "3",
+    "ap": "3",
+    "hp": "3",
+    "trait": "(Earth Federation) (White Base Team)",
+    "set": "GD01"
+  }'
+</code></pre>
+        <h3 id="example-response-1">Example Response</h3><pre><code class="language-json">{
+  "Name": "RX-78-2 Gundam",
+  "Id": 501,
+  "Color": "Blue",
+  "Type": "UNIT",
+  "Level": "3",
+  "Cost": "3",
+  "AP": "3",
+  "HP": "3",
+  "Trait": "(Earth Federation) (White Base Team)",
+  "Link": "",
+  "Skill": "",
+  "Set": "GD01",
+  "Number": "",
+  "Orinting": "",
+  "Rarity": ""
+}
+</code></pre>
+        <h3 id="returns-1">Returns</h3>
+        <p>The newly created card object with its assigned <code>id</code>. Returns HTTP 201 on success.</p>
+        <hr />
+        <h2 id="put-cards">PUT /cards/{id}</h2>
+        <p>Updates an existing card by its database ID. Only the fields included in the request body will be updated. All other fields remain unchanged.</p>
+        <h3 id="path-parameters-2">Path Parameters</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>id</code>
+                    </td>
+                    <td>integer</td>
+                    <td>Yes</td>
+                    <td>The card's database ID</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3 id="request-body-1">Request Body</h3>
+        <p>A JSON object containing only the fields you want to update.</p>
+        <h3 id="example-request-4">Example Request</h3><pre><code class="language-bash">curl -X PUT https://gundam-tcg-api.onrender.com/cards/501 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "ap": "5",
+    "hp": "5"
+  }'
+</code></pre>
+        <h3 id="example-response-2">Example Response</h3><pre><code class="language-json">{
+  "Name": "RX-78-2 Gundam",
+  "Id": 501,
+  "Color": "Blue",
+  "Type": "UNIT",
+  "Level": "3",
+  "Cost": "3",
+  "AP": "5",
+  "HP": "5",
+  "Trait": "(Earth Federation) (White Base Team)",
+  "Link": "",
+  "Skill": "",
+  "Set": "GD01",
+  "Number": "",
+  "Printing": "",
+  "Rarity": ""
+}
+</code></pre>
+        <h3 id="returns-2">Returns</h3>
+        <p>The full updated card object. Returns 404 if the card ID does not exist.</p>
+        <h3 id="error-response-1">Error Response</h3><pre><code class="language-json">{
+  "error": "Card not found"
+}
+</code></pre>
+        <hr />
+        <h2 id="delete-cards">DELETE /cards/{id}</h2>
+        <p>Deletes a card from the database by its ID.</p>
+        <h3 id="path-parameters-3">Path Parameters</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Type</th>
+                    <th>Required</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>id</code>
+                    </td>
+                    <td>integer</td>
+                    <td>Yes</td>
+                    <td>The card's database ID</td>
+                </tr>
+            </tbody>
+        </table>
+        <h3 id="example-request-5">Example Request</h3><pre><code class="language-bash">curl -X DELETE https://gundam-tcg-api.onrender.com/cards/501
+</code></pre>
+        <h3 id="example-response-3">Example Response</h3><pre><code class="language-json">{
+  "message": "Card 501 deleted successfully"
+}
+</code></pre>
+        <h3 id="returns-3">Returns</h3>
+        <p>A confirmation message on success. Returns 404 if the card ID does not exist.</p>
+        <h3 id="error-response-2">Error Response</h3><pre><code class="language-json">{
+  "error": "Card not found"
+}
+</code></pre>
+    </body>
+</html>
